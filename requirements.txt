@@ -1,0 +1,12 @@
+# exp_v1: Knowledge Management System for Stock Investment (KMS)
+streamlit>=1.30.0
+pandas>=2.0.0
+numpy>=1.24.0
+plotly>=5.18.0
+matplotlib>=3.7.0
+networkx>=3.0
+scipy>=1.10.0
+scikit-learn>=1.2.0
+openpyxl>=3.1.0
+google-genai>=0.1.0
+requests>=2.31.0
