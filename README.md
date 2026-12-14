@@ -1,107 +1,60 @@
-# Multi-Agent Financial Health Audit & Adversarial Debate System
+# Financial health analysis of Vietnamese banks
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Testing](https://img.shields.io/badge/pytest-24%2F24%20Passing-brightgreen.svg)]()
-[![Domain](https://img.shields.io/badge/Domain-Corporate%20Credit%20%26%20Banking%20CAMEL-purple.svg)]()
-[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-red.svg)](https://streamlit.io/)
+**Đồ án 2 · Research in progress · 14 December 2026**
 
-A multi-agent decision support system designed for corporate financial statement analysis, credit health appraisal, and forensic accounting using adversarial debate and cryptographic provenance.
+[Phương pháp và kết quả bằng tiếng Việt](research/DO_AN_2.md) · [Aggregate counts](research/agreement.csv) · [Evaluation script](research/reconcile.py)
 
----
+How often does a difference between a bank filing and a financial data platform change the assessment of a bank? This project traces discrepancies back to source documents and checks whether AI-generated commentary is supported by the inputs.
 
-## 📌 Architecture & Theoretical Framework
+## Findings from the banking study
 
-1. **Target Universe (15 Audited Financial Reports across VN30):**
-   - **Non-Financial Giants:** `HPG` (Manufacturing/Cyclical), `NVL` (Real Estate), `VNM` (Consumer Goods), `FPT` (Technology).
-   - **Banking Sector:** `MBB` (Commercial Banking).
+The study aligns **103,350 bank–period–variable keys across 30 banks** using financial statements, disclosures and two FireAnt data tiers. The key count includes missing observations. The scorecard uses publicly observable indicators inspired by CAMELS.
 
-2. **Specialized Quantitative & Forensic Models:**
-   - **Banking Analytics (MBB):** Evaluated under **CAMEL & Basel II Frameworks**:
-     - Capital Adequacy Ratio (CAR), Non-Performing Loans (NPL), Loan Loss Reserve (LLR), Net Interest Margin (NIM), Cost-to-Income Ratio (CIR), Current Account Savings Account (CASA).
-   - **Corporate Forensic & Distress Models (Non-Financial):**
-     - **Altman Z-Score** (Bankruptcy Distress Risk)
-     - **Beneish M-Score** (Earnings Manipulation & Forensic Detection)
-     - **Piotroski F-Score** (Financial Quality Improvement)
-     - **DuPont 5-Step Decomposition** (Tax Burden, Interest Burden, EBIT Margin, Asset Turnover, Financial Leverage)
-     - **Sloan Accruals** (Cash Flow Quality vs Accrual Accounting)
+- **Data quality.** Of 287 comparable annual assessments, six differed. Missing indicators explained five differences and the choice of filing version explained one. Check coverage before treating a rating change as a change in risk.
+- **Reconciliation.** On 12,593 comparable estimates from 2023 onward, the prototype gained 1,081 matches and lost 62 after aligning reporting conventions. That is a net gain of 1,019 matches.
+- **AI verification.** A pilot traced 102 numbers from four generated reports on MBB and STB. Manual review resolved eight exceptions. The pilot tested the review process and was too small to rank prompting strategies.
 
-3. **Adversarial Multi-Agent Debate Arena:**
-   - **Bull Agent vs. Bear Agent:** Orthogonal, counterbalanced argument generation based on verified financial facts.
-   - **Arbiter Agent (Graham Decision Model):** Synthesizes arguments against institutional value investing rules, cross-referenced with equity research reports from leading investment banks (SSI Research, Vietcap, VNDIRECT).
+| Comparable estimates | Before normalization | After normalization |
+| --- | ---: | ---: |
+| Through 2022 | 16,554 / 21,151 (78.3%) | 18,157 / 21,151 (85.8%) |
+| From 2023 | 10,292 / 12,593 (81.7%) | 11,311 / 12,593 (89.8%) |
+| All periods | 26,846 / 33,744 (79.6%) | 29,468 / 33,744 (87.3%) |
 
-4. **Cryptographic Provenance & Hallucination Elimination:**
-   - **Factor DAG (Tarjan's Algorithm):** Ensures acyclic dependencies across 420+ extracted variables.
-   - **Merkle Ledger:** Uses SHA-256 cryptographic hashing to bind every generated conclusion directly to audited footnote source data.
+Agreement measures consistency with reference values and labels. Some source checks used the same provider. The percentages cannot establish independent accuracy, predict default or validate an official supervisory rating.
 
----
+### Recalculate the published rates
 
-## 📂 Repository Structure
+From the repository root, run these commands with Python 3.10 or newer. Both use only the standard library.
 
-```text
-financial-health-multi-agent/
-├── data/               # SQLite database (stock_knowledge.db) with verified Fact Sheets
-├── src/
-│   ├── advisory/       # Investment recommendation, risk hedging, and target pricing
-│   ├── agents/         # Bull Agent, Bear Agent, Arbiter Director, LLM Client
-│   ├── core/           # Epistemic Gates (G1), Factor DAG, Merkle Ledger
-│   ├── crypto/         # SHA-256 Hasher and Merkle Tree Pruner
-│   ├── db/             # Database schemas and seed data loader
-│   ├── models/         # Financial ratios, distress models, and forensic accounting
-│   ├── config.py       # Centralized runtime configuration
-│   └── pipeline.py     # End-to-end audit execution orchestrator
-├── tests/              # 24 automated unit & integration tests (100% pass)
-├── app_streamlit.py    # 4-tab interactive Streamlit dashboard
-├── main.py             # CLI runner for single or multi-symbol valuation
-├── requirements.txt    # Dependencies
-└── README.md
+```sh
+python research/reconcile.py
+python -m unittest tests.test_reconciliation
 ```
 
----
+The [CSV](research/agreement.csv) groups observations by year, reference type and paired before/after match flags. The script recalculates rates from counts and accepts a private row-level evaluation export via `--input`. The original filings, provider exports, extraction pipeline, grading keys and model logs are outside this release. The [research note](research/DO_AN_2.md) documents the denominators and limitations.
 
-## ⚡ Quickstart Guide
+## Run the earlier five-company prototype
 
-### 1. Installation
-```bash
-# Clone the repository
-git clone https://github.com/[GITHUB_USERNAME]/financial-health-multi-agent.git
+The original app is a separate demonstration of statement analysis and multi-agent reasoning. Its SQLite database contains **HPG, MWG, NVL, VCB and VNM** for 2021–2023. It does not contain the 30-bank study.
+
+```sh
+git clone https://github.com/chee-ye1705/financial-health-multi-agent.git
 cd financial-health-multi-agent
-
-# Create virtual environment
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python main.py --symbol VCB --year 2023
+python main.py --all --compare
+python -m unittest discover -s tests
+python -m streamlit run app_streamlit.py
 ```
 
-### 2. Run Automated Test Suite (24 Tests)
-```bash
-pytest tests/ -v
-# Output: 24 passed in ~0.3s
-```
+| Component | What to inspect |
+| --- | --- |
+| [Pipeline](src/pipeline.py) and [models](src/models) | Accounting checks, financial ratios, DuPont decomposition and distress indicators |
+| [Agents](src/agents) | Positive and negative arguments, synthesis and deterministic fallback when no Gemini credentials are set |
+| [Core](src/core) and [hashing](src/crypto) | Dependency checks and hashes to detect changes in recorded inputs |
+| [Streamlit app](app_streamlit.py) | Company metrics, model outputs, debate and the audit trail |
 
-### 3. Launch Streamlit Web Dashboard
-```bash
-streamlit run app_streamlit.py
-```
-Access `http://localhost:8501` to explore:
-- **Tab 1: Screener & Fact Sheet:** 5 target VN30 tickers (2021–2023).
-- **Tab 2: DuPont & Quantitative Models:** ROE breakdown, Altman Z, Beneish M.
-- **Tab 3: Arena Bull vs Bear:** Adversarial debate confrontation.
-- **Tab 4: Merkle Ledger & Graham Ruling:** Cryptographic immutable ledger.
-
-### 4. CLI Runner
-```bash
-# Analyze single ticker
-python main.py --symbol HPG --year 2023
-
-# Comparative analysis
-python main.py --compare HPG NVL VNM --year 2023
-```
-
----
-
-## 👤 Author
-- **Trịnh Hà Linh Chi** (Hanoi University of Science and Technology - HUST)
-- Email: [Your Email]
-- LinkedIn: [Your LinkedIn]
+For an offline demonstration, leave `GEMINI_API_KEY` and `GOOGLE_API_KEY` unset. Hashes help detect changes to records. The correctness of an interpretation still requires checking the financial evidence. This academic prototype is for research and demonstration only.
