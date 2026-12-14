@@ -58,3 +58,7 @@ python -m streamlit run app_streamlit.py
 | [Streamlit app](app_streamlit.py) | Company metrics, model outputs, debate and the audit trail |
 
 For an offline demonstration, leave `GEMINI_API_KEY` and `GOOGLE_API_KEY` unset. Hashes help detect changes to records. The correctness of an interpretation still requires checking the financial evidence. This academic prototype is for research and demonstration only.
+
+## Author
+
+**Linh Chi** · Hanoi University of Science and Technology (HUST) · [thlchi071005@gmail.com](mailto:thlchi071005@gmail.com)
